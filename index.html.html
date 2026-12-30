@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tes Kosakata Al-Qur'an (Acak Soal & Materi)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #1b5e20;
+      --primary-light: #e8f5e9;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 14px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1b5e20, #2e7d32);
+      color: #fff;
+      padding: 24px 28px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.6rem;
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.96rem;
+    }
+
+    .meta-box {
+      background: var(--card);
+      padding: 18px 22px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .meta-box label {
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-right: 8px;
+    }
+
+    .meta-box input {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      min-width: 240px;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .q-num {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .q-cat {
+      font-size: 0.8rem;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .q-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .arabic-word {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 4px;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      background: #fafafa;
+    }
+
+    .option-label:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .option-label input[type="radio"] {
+      accent-color: var(--primary);
+      transform: scale(1.1);
+    }
+
+    .option-label.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      font-weight: 600;
+    }
+
+    .option-label.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.ok {
+      background: var(--correct-bg);
+      color: #14532d;
+    }
+
+    .feedback.err {
+      background: var(--wrong-bg);
+      color: #7f1d1d;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin: 24px 0;
+    }
+
+    button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    .btn-submit {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-submit:hover {
+      opacity: 0.92;
+    }
+
+    .btn-reset {
+      background: #e5e7eb;
+      color: #1f2937;
+    }
+
+    .btn-reset:hover {
+      background: #d1d5db;
+    }
+
+    #resultBox {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    #resultBox.show {
+      display: block;
+    }
+
+    .score-big {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 6px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Latihan Kosakata Al-Qur'an (30 Soal Acak)</h1>
+      <p>Dipilih acak dari 45 butir soal perbendaharaan kata Al-Qur'an. Setiap kali mengulang, materi soal dan urutan opsi akan berubah.</p>
+    </header>
+
+    <div class="meta-box">
+      <div>
+        <label for="studentName">Nama Murid:</label>
+        <input type="text" id="studentName" placeholder="Tulis nama lengkap..." />
+      </div>
+      <div id="progressText" style="color: var(--muted); font-size: 0.92rem;">
+        Terjawab: 0 / 30 soal
+      </div>
+    </div>
+
+    <form id="quizForm">
+      <div id="questionsContainer"></div>
+
+      <div class="actions">
+        <button type="submit" class="btn-submit">Kumpulkan &amp; Lihat Nilai</button>
+        <button type="button" class="btn-reset" id="resetBtn">Ulangi Tes (Acak Baru)</button>
+      </div>
+    </form>
+
+    <div id="resultBox">
+      <div style="font-weight: 700; font-size: 1.1rem;">Hasil Evaluasi</div>
+      <div class="score-big" id="scoreDisplay">0 / 100</div>
+      <p id="summaryText" style="margin: 6px 0 0; color: var(--muted);"></p>
+    </div>
+  </div>
+
+  <script>
+    const TOTAL_PER_TEST = 30;
+
+    // Bank 45 soal dari materi kosakata Al-Qur'an
+    const questionBank = [
+      { q: 'Apakah arti kata tunjuk <span class="arabic-word">هَذَا</span> untuk muzakkar (lk)?', cat: "Kata Tunjuk", options: ["Ini", "Itu", "Mereka (jamak)", "Dia yang"], answer: "Ini", note: "هَذَا berarti 'ini' (lk)." },
+      { q: 'Kata tunjuk <span class="arabic-word">تِلْكَ</span> digunakan untuk arti...', cat: "Kata Tunjuk", options: ["Itu (pr)", "Ini (jamak)", "Ya, benar", "Bukan"], answer: "Itu (pr)", note: "تِلْكَ berarti 'itu' (pr)." },
+      { q: 'Apakah arti <span class="arabic-word">هَؤُلَاءِ</span> dalam daftar kata tunjuk?', cat: "Kata Tunjuk", options: ["Ini (jamak)", "Itu (jamak)", "Di atas", "Siapa"], answer: "Ini (jamak)", note: "هَؤُلَاءِ berarti 'ini (jamak)'." },
+      { q: 'Kata tunjuk jamak <span class="arabic-word">أُولَئِكَ</span> berarti...', cat: "Kata Tunjuk", options: ["Itu (jamak)", "Ini (pr)", "Dia yang", "Mereka yang"], answer: "Itu (jamak)", note: "أُولَئِكَ berarti 'itu (jamak)'." },
+      { q: 'Kata <span class="arabic-word">بَلَى</span> memiliki arti...', cat: "Penegasan & Bantahan", options: ["Ya, benar", "Tidak / bukan", "Di mana", "Sebelum"], answer: "Ya, benar", note: "بَلَى berarti 'ya, benar'." },
+      { q: 'Kata <span class="arabic-word">لَيْسَ</span> dalam daftar bantahan berarti...', cat: "Penegasan & Bantahan", options: ["Tidak / bukan", "Ya, benar", "Kecuali, melainkan", "Tanpa"], answer: "Tidak / bukan", note: "لَيْسَ berarti 'tidak / bukan'." },
+      { q: 'Kata ganti (subyek) <span class="arabic-word">نَحْنُ</span> berarti...', cat: "Kata Ganti", options: ["Kami / kita (subyek)", "Dia (lk)", "Kamu semua (jamak)", "Mereka (pr)"], answer: "Kami / kita (subyek)", note: "نَحْنُ berarti 'kami / kita (subyek)'." },
+      { q: 'Apakah arti kata ganti <span class="arabic-word">هِيَ</span>?', cat: "Kata Ganti", options: ["Dia (subyek) pr", "Kamu (subyek) lk", "Saya (subyek)", "Mereka (lk)"], answer: "Dia (subyek) pr", note: "هِيَ berarti 'dia (subyek) pr'." },
+      { q: 'Kata ganti <span class="arabic-word">أَنْتُمْ</span> digunakan untuk...', cat: "Kata Ganti", options: ["Kamu semua (jamak)", "Dia (subyek) lk", "Kami / kita", "Dia (pr)"], answer: "Kamu semua (jamak)", note: "أَنْتُمْ berarti 'kamu semua (jamak)'." },
+      { q: 'Kata keterangan tempat <span class="arabic-word">تَحْتَ</span> berarti...', cat: "Keterangan Tempat", options: ["Di bawah", "Di atas", "Di sekitar", "Di antara"], answer: "Di bawah", note: "تَحْتَ berarti 'di bawah'." },
+      { q: 'Kata keterangan tempat <span class="arabic-word">فَوْقَ</span> berarti...', cat: "Keterangan Tempat", options: ["Di atas", "Di bawah", "Di belakang", "Di sebelah kiri"], answer: "Di atas", note: "فَوْقَ berarti 'di atas'." },
+      { q: 'Kata <span class="arabic-word">بَيْنَ</span> dalam keterangan tempat berarti...', cat: "Keterangan Tempat", options: ["Di antara", "Di hadapan", "Di sekitar", "Di mana saja"], answer: "Di antara", note: "بَيْنَ berarti 'di antara'." },
+      { q: 'Apakah arti kata tanya <span class="arabic-word">أَيْنَ</span>?', cat: "Kata Tanya", options: ["Di mana", "Kapan", "Bagaimana", "Siapa"], answer: "Di mana", note: "أَيْنَ berarti 'di mana'." },
+      { q: 'Kata tanya <span class="arabic-word">مَتَى</span> menanyakan tentang...', cat: "Kata Tanya", options: ["Kapan", "Kenapa", "Apa / apakah", "Di mana"], answer: "Kapan", note: "مَتَى berarti 'kapan'." },
+      { q: 'Kata tanya <span class="arabic-word">مَنْ</span> berarti...', cat: "Kata Tanya", options: ["Siapa", "Apa", "Bagaimana", "Berapa"], answer: "Siapa", note: "مَنْ berarti 'siapa'." },
+      { q: 'Apakah arti <span class="arabic-word">قَبْلَ</span> dan <span class="arabic-word">بَعْدَ</span> secara berurutan?', cat: "Keterangan Waktu", options: ["Sebelum dan sesudah", "Sesudah dan sebelum", "Kemudian dan maka", "Di sisi dan dekat"], answer: "Sebelum dan sesudah", note: "قَبْلَ berarti 'sebelum' dan بَعْدَ berarti 'sesudah'." },
+      { q: 'Kata hubung <span class="arabic-word">ثُمَّ</span> berarti...', cat: "Kata Hubung", options: ["Kemudian", "Tetapi", "Sesungguhnya", "Bahkan"], answer: "Kemudian", note: "ثُمَّ berarti 'kemudian'." },
+      { q: 'Kata depan <span class="arabic-word">مَعَ</span> berarti...', cat: "Kata Depan", options: ["Bersama dengan", "Dari + pada", "Kepada + ke", "Di - di dalam"], answer: "Bersama dengan", note: "مَعَ berarti 'bersama dengan'." },
+      { q: 'Apakah arti kata depan <span class="arabic-word">عَلَى</span>?', cat: "Kata Depan", options: ["Di atas", "Tentang mengenai", "Di dalam", "Bersama"], answer: "Di atas", note: "عَلَى berarti 'di atas'." },
+      { q: 'Kata depan <span class="arabic-word">إِلَى</span> berarti...', cat: "Kepada + ke", options: ["Kepada + ke", "Dari + pada", "Di - di dalam", "Seperti, kayaknya"], answer: "Kepada + ke", note: "إِلَى berarti 'kepada + ke'." },
+      { q: 'Kata <span class="arabic-word">إِنَّ</span> dalam daftar penekanan berarti...', cat: "Partikel Penekanan", options: ["Sesungguhnya", "Tetapi, akan tetapi", "Hai, wahai", "Separuh, sebagian"], answer: "Sesungguhnya", note: "إِنَّ berarti 'sesungguhnya'." },
+      { q: 'Kata <span class="arabic-word">لَكِنْ</span> dalam daftar penekanan berarti...', cat: "Partikel Penekanan", options: ["Tetapi, akan tetapi", "Sesungguhnya", "Jika seandainya", "Mudah-mudahan"], answer: "Tetapi, akan tetapi", note: "لَكِنْ berarti 'tetapi, akan tetapi'." },
+      { q: 'Sifat/nama <span class="arabic-word">سَمِيع</span> berarti...', cat: "Sifat / Atribut", options: ["Yang (maha) Mendengar", "Yang (maha) Melihat", "Yang (maha) Kuasa", "Yang (maha) Bijaksana"], answer: "Yang (maha) Mendengar", note: "سَمِيع berarti 'Yang (maha) Mendengar'." },
+      { q: 'Sifat/nama <span class="arabic-word">بَصِير</span> berarti...', cat: "Sifat / Atribut", options: ["Yang (maha) Melihat", "Yang (maha) Mendengar", "Yang (maha) Memelihara", "Yang (maha) Penyantun"], answer: "Yang (maha) Melihat", note: "بَصِير berarti 'Yang (maha) Melihat'." },
+      { q: 'Apakah arti sifat <span class="arabic-word">غَفُور</span>?', cat: "Sifat / Atribut", options: ["Yang (maha) Pengampun", "Yang (maha) Pemberi Keselamatan", "Jauh", "Dekat"], answer: "Yang (maha) Pengampun", note: "غَفُور berarti 'Yang (maha) Pengampun'." },
+      { q: 'Kata <span class="arabic-word">عَلِيم</span> berarti...', cat: "Sifat / Atribut", options: ["Mengetahui, berilmu", "Cepat", "Sedikit", "Besar"], answer: "Mengetahui, berilmu", note: "عَلِيم berarti 'mengetahui, berilmu'." },
+      { q: 'Apakah lawan kata makna pada <span class="arabic-word">كَثِير</span> dalam daftar sifat?', cat: "Sifat / Atribut", options: ["قَلِيل (sedikit)", "كَبِير (besar)", "سَرِيع (cepat)", "قَرِيب (dekat)"], answer: "قَلِيل (sedikit)", note: "كَثِير berarti 'banyak', sedangkan قَلِيل berarti 'sedikit'." },
+      { q: 'Kata benda <span class="arabic-word">أَرْض</span> dan <span class="arabic-word">سَمَاء</span> berarti...', cat: "Alam & Ayat", options: ["Bumi dan langit", "Langit dan bumi", "Siang dan malam", "Matahari dan bulan"], answer: "Bumi dan langit", note: "أَرْض berarti 'bumi' dan سَمَاء berarti 'langit'." },
+      { q: 'Apakah arti kata benda <span class="arabic-word">بَحْر</span>?', cat: "Alam & Ayat", options: ["Laut / lautan", "Gunung", "Ayat, tanda-tanda", "Utusan"], answer: "Laut / lautan", note: "بَحْر berarti 'laut / lautan'." },
+      { q: 'Kata <span class="arabic-word">شَمْس</span> dan <span class="arabic-word">قَمَر</span> berarti...', cat: "Alam & Ayat", options: ["Matahari dan bulan", "Bulan dan matahari", "Malam dan siang", "Gunung dan laut"], answer: "Matahari dan bulan", note: "شَمْس berarti 'matahari' dan قَمَر berarti 'bulan'." },
+      { q: 'Kata <span class="arabic-word">جَنَّة</span> (jamak: جَنَّات) berarti...', cat: "Hari Akhir", options: ["Surga, kebun", "Siksa (azab)", "Hari kiamat", "Perhitungan"], answer: "Surga, kebun", note: "جَنَّة berarti 'surga, kebun'." },
+      { q: 'Kata <span class="arabic-word">عَذَاب</span> berarti...', cat: "Hari Akhir", options: ["Siksa (azab)", "Pahala", "Usia, waktu", "Pertemuan"], answer: "Siksa (azab)", note: "عَذَاب berarti 'siksa (azab)'." },
+      { q: 'Apakah arti kata <span class="arabic-word">كِتَاب</span>?', cat: "Diin & Iman", options: ["Buku, kitab", "Kata", "Cahaya", "Malaikat"], answer: "Buku, kitab", note: "كِتَاب berarti 'buku, kitab'." },
+      { q: 'Kata <span class="arabic-word">نُور</span> berarti...', cat: "Diin & Iman", options: ["Nur (cahaya)", "Batil, kebatilan", "Kebenaran", "Zakat"], answer: "Nur (cahaya)", note: "نُور berarti 'nur (cahaya)'." },
+      { q: 'Kata <span class="arabic-word">صَلَاة</span> berarti...', cat: "Diin & Iman", options: ["Shalat (sembahyang)", "Agama (aturan hidup)", "Takwa", "Urusan, perkara"], answer: "Shalat (sembahyang)", note: "صَلَاة berarti 'shalat (sembahyang)'." },
+      { q: 'Kata <span class="arabic-word">مَاء</span> berarti...', cat: "Amal & Nikmat", options: ["Air", "Nama", "Kebaikan", "Pekerjaan"], answer: "Air", note: "مَاء berarti 'air'." },
+      { q: 'Anggota tubuh <span class="arabic-word">قَلْب</span> dan <span class="arabic-word">يَد</span> berarti...', cat: "Anggota Tubuh", options: ["Hati dan tangan", "Tangan dan hati", "Mata dan lidah", "Jiwa dan muka"], answer: "Hati dan tangan", note: "قَلْب berarti 'hati' dan يَد berarti 'tangan'." },
+      { q: 'Kata <span class="arabic-word">لِسَان</span> berarti...', cat: "Anggota Tubuh", options: ["Lidah, bahasa", "Dada, hati", "Kaki, kaki-kaki", "Kekuatan, keras"], answer: "Lidah, bahasa", note: "لِسَان berarti 'lidah, bahasa'." },
+      { q: 'Kata <span class="arabic-word">بَيْت</span> dan <span class="arabic-word">مَسْجِد</span> berarti...', cat: "Dunia & Tempat", options: ["Rumah dan masjid", "Jalan dan kampung", "Harta dan dunia", "Musuh dan hamba"], answer: "Rumah dan masjid", note: "بَيْت berarti 'rumah' dan مَسْجِد berarti 'masjid'." },
+      { q: 'Kata <span class="arabic-word">سَبِيل</span> berarti...', cat: "Dunia & Tempat", options: ["Jalan", "Alam dunia", "Umat masyarakat", "Orang banyak"], answer: "Jalan", note: "سَبِيل berarti 'jalan'." },
+      { q: 'Kata kerja <span class="arabic-word">خَلَقَ</span> berarti...', cat: "Kata Kerja", options: ["Menciptakan", "Menolong", "Keluar", "Memasuki"], answer: "Menciptakan", note: "خَلَقَ berarti 'menciptakan'." },
+      { q: 'Kata kerja <span class="arabic-word">ذَهَبَ</span> dan <span class="arabic-word">خَرَجَ</span> berarti...', cat: "Kata Kerja", options: ["Pergi dan keluar", "Keluar dan pergi", "Menulis dan duduk", "Bersujud dan bersyukur"], answer: "Pergi dan keluar", note: "ذَهَبَ berarti 'pergi' dan خَرَجَ berarti 'keluar'." },
+      { q: 'Kata kerja <span class="arabic-word">كَتَبَ</span> berarti...', cat: "Kata Kerja", options: ["Menulis", "Membunuh", "Duduk", "Menyimpang"], answer: "Menulis", note: "كَتَبَ berarti 'menulis'." },
+      { q: 'Kata kerja <span class="arabic-word">شَكَرَ</span> berarti...', cat: "Kata Kerja", options: ["Bersyukur", "Bersujud", "Melihat", "Menipu"], answer: "Bersyukur", note: "شَكَرَ berarti 'bersyukur'." },
+      { q: 'Kata kerja <span class="arabic-word">نَظَرَ</span> berarti...', cat: "Kata Kerja", options: ["Melihat, memperhatikan", "Mengingkari", "Memberi rizki", "Mengumpulkan"], answer: "Melihat, memperhatikan", note: "نَظَرَ berarti 'melihat, memperhatikan'." }
+    ];
+
+    let activeQuestions = [];
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareTest() {
+      const picked = shuffleArray(questionBank).slice(0, TOTAL_PER_TEST);
+      activeQuestions = picked.map((item) => {
+        const shuffledOptions = shuffleArray(item.options);
+        return {
+          ...item,
+          shuffledOptions,
+          correctIndex: shuffledOptions.indexOf(item.answer)
+        };
+      });
+    }
+
+    const container = document.getElementById("questionsContainer");
+    const progressText = document.getElementById("progressText");
+    const quizForm = document.getElementById("quizForm");
+    const resultBox = document.getElementById("resultBox");
+    const scoreDisplay = document.getElementById("scoreDisplay");
+    const summaryText = document.getElementById("summaryText");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function renderQuestions() {
+      container.innerHTML = "";
+      activeQuestions.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `card-${idx}`;
+
+        const optionsHtml = item.shuffledOptions
+          .map(
+            (opt, oIdx) => `
+            <label class="option-label" id="lbl-${idx}-${oIdx}">
+              <input type="radio" name="q${idx}" value="${oIdx}" />
+              <span>${String.fromCharCode(65 + oIdx)}. ${opt}</span>
+            </label>
+          `
+          )
+          .join("");
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-num">Soal ${idx + 1}</span>
+            <span class="q-cat">${item.cat}</span>
+          </div>
+          <div class="q-text">${item.q}</div>
+          <div class="options">${optionsHtml}</div>
+          <div class="feedback" id="fb-${idx}"></div>
+        `;
+        container.appendChild(card);
+      });
+
+      document.querySelectorAll('input[type="radio"]').forEach((radio) => {
+        radio.addEventListener("change", updateProgress);
+      });
+      updateProgress();
+    }
+
+    function updateProgress() {
+      let answered = 0;
+      for (let i = 0; i < activeQuestions.length; i++) {
+        if (document.querySelector(`input[name="q${i}"]:checked`)) {
+          answered++;
+        }
+      }
+      progressText.textContent = `Terjawab: ${answered} / ${activeQuestions.length} soal`;
+    }
+
+    quizForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let correctCount = 0;
+
+      activeQuestions.forEach((item, idx) => {
+        const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+        const fb = document.getElementById(`fb-${idx}`);
+
+        for (let o = 0; o < item.shuffledOptions.length; o++) {
+          const lbl = document.getElementById(`lbl-${idx}-${o}`);
+          lbl.classList.remove("correct", "wrong");
+        }
+
+        const rightLbl = document.getElementById(`lbl-${idx}-${item.correctIndex}`);
+        rightLbl.classList.add("correct");
+
+        if (selected && Number(selected.value) === item.correctIndex) {
+          correctCount++;
+          fb.className = "feedback show ok";
+          fb.textContent = `Benar. ${item.note}`;
+        } else {
+          if (selected) {
+            const wrongLbl = document.getElementById(`lbl-${idx}-${selected.value}`);
+            wrongLbl.classList.add("wrong");
+          }
+          fb.className = "feedback show err";
+          fb.textContent = `Kurang tepat. Jawaban benar: ${String.fromCharCode(65 + item.correctIndex)}. ${item.note}`;
+        }
+      });
+
+      const score = Math.round((correctCount / activeQuestions.length) * 100);
+      const name = document.getElementById("studentName").value.trim();
+      scoreDisplay.textContent = `${score} / 100`;
+      summaryText.textContent = `${name ? name + " — " : ""}Jawaban benar ${correctCount} dari ${activeQuestions.length} soal.`;
+      resultBox.classList.add("show");
+      resultBox.scrollIntoView({ behavior: "smooth" });
+    });
+
+    resetBtn.addEventListener("click", () => {
+      quizForm.reset();
+      resultBox.classList.remove("show");
+      prepareTest();
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    prepareTest();
+    renderQuestions();
+  </script>
+</body>
+</html>
